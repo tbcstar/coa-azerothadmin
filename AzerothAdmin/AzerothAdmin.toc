@@ -36,6 +36,7 @@ Commands\NPC.lua
 Commands\GO.lua
 Data\DBC.lua
 Data\TeleportTable.lua
+Data\ZoneNames.lua
 Core\Init.lua
 Core\AzerothAdmin.lua
 Commands\Confirmation.lua

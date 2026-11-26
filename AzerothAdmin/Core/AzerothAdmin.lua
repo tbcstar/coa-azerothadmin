@@ -33,6 +33,23 @@ local L = LibStub("AceLocale-3.0"):GetLocale("AzerothAdmin", true)
 Locale = L
 Strings = LibStub("AceLocale-3.0"):GetLocale("AzerothAdmin-Strings", true)
 
+-- 本服的 .server info 输出是中文（"在线玩家：5。世界中角色数：7。"），所以 strings_zhCN.lua 里的
+-- 模式也改成了中文，英文原模式保留成 "<键名>_en"。这里两种都试，换一台英文输出的服务器、
+-- 或者遇到我们还没见过的行，面板照样能填上。每个匹配返回一份捕获值表。
+local function MatchAll(text, key)
+    local matches = {}
+    local patterns = { Strings[key], Strings[key .. "_en"] }
+    for i = 1, 2 do
+        local pattern = patterns[i]
+        if pattern then
+            for a, b, c in string.gmatch(text, pattern) do
+                matches[#matches + 1] = { a, b, c }
+            end
+        end
+    end
+    return matches
+end
+
 -- FrameLib and other legacy libs (TODO: Port or Replace)
 FrameLib     = LibStub("FrameLib-1.0")
 Graph        = LibStub("Graph-1.0")
@@ -1138,24 +1155,25 @@ function AzerothAdmin:AddMessage(frame, text, r, g, b, id)
       end
     end
 
-    for difftime in string.gmatch(text, Strings["ma_GmatchUpdateDiffTime"]) do --We just want the Diff time number value
-      ma_difftext:SetText(difftime .. "ms")
+    for _, matched in ipairs(MatchAll(text, "ma_GmatchUpdateDiffTime")) do --We just want the Diff time number value
+      ma_difftext:SetText(matched[1] .. "ms")
       catchedSth = true
       output = AzerothAdmin.db.profile.style.showchat
     end
 
     -- hook Last 500 diff info from .server info
-    for mean in string.gmatch(text, Strings["ma_GmatchMean"]) do
-      ma_meantextoutput:SetText(mean .. "ms")
+    for _, matched in ipairs(MatchAll(text, "ma_GmatchMean")) do
+      ma_meantextoutput:SetText(matched[1] .. "ms")
       catchedSth = true
       output = AzerothAdmin.db.profile.style.showchat
     end
-    for median in string.gmatch(text, Strings["ma_GmatchMedian"]) do
-      ma_mediantextoutput:SetText(median .. "ms")
+    for _, matched in ipairs(MatchAll(text, "ma_GmatchMedian")) do
+      ma_mediantextoutput:SetText(matched[1] .. "ms")
       catchedSth = true
       output = AzerothAdmin.db.profile.style.showchat
     end
-    for p95, p99, pmax in string.gmatch(text, Strings["ma_GmatchPercentiles"]) do
+    for _, matched in ipairs(MatchAll(text, "ma_GmatchPercentiles")) do
+      local p95, p99, pmax = matched[1], matched[2], matched[3]
       --print("Matched percentiles:", p95, p99, pmax) -- Debug print
       --ma_percentilestextoutput:SetText("95th: " .. p95 .. "ms, 99th: " .. p99 .. "ms, Max: " .. pmax .. "ms")
       ma_percentilestextoutput:SetText("".. p95 .. "ms, " .. p99 .. "ms, " .. pmax .. "ms") -- simple output
@@ -1197,18 +1215,21 @@ function AzerothAdmin:AddMessage(frame, text, r, g, b, id)
 --        output = AzerothAdmin.db.profile.style.showchat
         output = AzerothAdmin.db.profile.style.showchat
     end
-    for users in string.gmatch(text, Strings["ma_GmatchOnlinePlayers"]) do
+    for _, matched in ipairs(MatchAll(text, "ma_GmatchOnlinePlayers")) do
+      local users = matched[1]
       ma_infoonlinetext:SetText(Locale["info_online"]..users)
         catchedSth = true
 --        output = AzerothAdmin.db.profile.style.showchat
         output = AzerothAdmin.db.profile.style.showchat
     end
-    for maxConnections in string.gmatch(text, Strings ["ma_GmatchMaxConnections"]) do
+    for _, matched in ipairs(MatchAll(text, "ma_GmatchMaxConnections")) do
+      local maxConnections = matched[1]
       ma_infomaxonlinetext:SetText(Locale["info_maxonline"]..maxConnections)
         catchedSth = true
         output = AzerothAdmin.db.profile.style.showchat
     end
-    for uptime in string.gmatch(text, Strings["ma_GmatchUptime"]) do
+    for _, matched in ipairs(MatchAll(text, "ma_GmatchUptime")) do
+      local uptime = matched[1]
       ma_infouptimetext:SetText(Locale["info_uptime"]..uptime)
         catchedSth = true
 --        output = AzerothAdmin.db.profile.style.showchat

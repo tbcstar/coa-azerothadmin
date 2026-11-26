@@ -18,6 +18,8 @@
 
 AzerothAdminCommands = AzerothAdminCommands or {}
 
+-- 列表里显示中文名（Data\ZoneNames.lua 的 ReturnZoneName），但 teleobj.name 仍是英文键：
+-- 它既写进 db.char.selectedZone，也用来在 TeleportTable 里取 .go xyz 命令。
 function AzerothAdminCommands.TeleScrollUpdate()
     if not ma_ZoneScrollBar then
       AzerothAdmin:ChatMsg("Lost ma_ZoneScrollBar")
@@ -52,9 +54,9 @@ function AzerothAdminCommands.TeleScrollUpdate()
         if lineplusoffset <= zoneCount then
           local teleobj = TeleTable[lineplusoffset]
           if AzerothAdmin.db.char.selectedZone == teleobj.name then
-            _G["ma_ZoneScrollBarEntry"..line]:SetText("|cffff0000"..teleobj.name.."|r")
+            _G["ma_ZoneScrollBarEntry"..line]:SetText("|cffff0000"..ReturnZoneName(teleobj.name).."|r")
           else
-            _G["ma_ZoneScrollBarEntry"..line]:SetText(teleobj.name)
+            _G["ma_ZoneScrollBarEntry"..line]:SetText(ReturnZoneName(teleobj.name))
           end
           _G["ma_ZoneScrollBarEntry"..line]:SetScript("OnClick", function()
             AzerothAdmin.db.char.selectedZone = teleobj.name
@@ -91,7 +93,7 @@ function AzerothAdminCommands.SubzoneScrollUpdate()
   if AzerothAdmin.db.char.selectedZone then
     shownZone = AzerothAdmin.db.char.selectedZone
   end
-  ma_telesubzonetext:SetText(Locale["Zone"]..": "..shownZone)
+  ma_telesubzonetext:SetText(Locale["Zone"]..": "..ReturnZoneName(shownZone))
   for index, value in pairsByKeys(ReturnTeleportLocations(cont)) do
     if index == shownZone then
       for i, v in pairsByKeys(value) do
@@ -109,12 +111,12 @@ function AzerothAdminCommands.SubzoneScrollUpdate()
       lineplusoffset = line + FauxScrollFrame_GetOffset(ma_SubzoneScrollBar)
       if lineplusoffset <= subzoneCount then
         local teleobj = TeleTable[lineplusoffset]
-        _G["ma_SubzoneScrollBarEntry"..line]:SetText(teleobj.name)
+        _G["ma_SubzoneScrollBarEntry"..line]:SetText(ReturnZoneName(teleobj.name))
         _G["ma_SubzoneScrollBarEntry"..line]:SetScript("OnClick", function()
           if AzerothAdmin.db.profile.instantTeleport then
             AzerothAdmin:ChatMsg(teleobj.command)
           else
-            AzerothAdmin:ShowConfirmDialog("要传送到 " .. teleobj.name .. " 吗？", function()
+            AzerothAdmin:ShowConfirmDialog("要传送到 " .. ReturnZoneName(teleobj.name) .. " 吗？", function()
               AzerothAdmin:ChatMsg(teleobj.command)
             end)
           end

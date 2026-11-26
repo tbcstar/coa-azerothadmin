@@ -8,6 +8,13 @@
 - ADD 72 zhCN strings the file was missing (ban/quest/sort/ticket/cheat tooltips and the restart prompt), so no key falls back to its name
 - IMPROVE Hardcoded English in the UI is translated: dialog and print messages, mail/send tabs, slider labels, minimap and minimenu
   tooltips, window lock/reset and the colour presets (preset names, "My colors" → "我的配色")
+- FIX The bottom-right server panel stayed at "…" — this realm's `.server info` prints Chinese ("在线玩家：…"), while the zhCN match
+  patterns were still the English ones. The Chinese patterns now live under the usual keys, the English ones moved to `<key>_en`, and
+  `MatchAll` tries both, so the online/max-online/uptime lines fill here and on an English server
+- ADD The teleport page's zone and subzone lists are Chinese: `Data/ZoneNames.lua` maps the English keys through
+  `ReturnZoneName` for display only — `db.char.selectedZone`/`selectedCont` and the `.go xyz` commands keep their English keys.
+  Regenerate it with `tools/gen_zone_names.py` (client DBC snapshot in `tools/area_names.json`, hand-written names in
+  `tools/zone_names_manual.json`)
 
 ## -=[ Version 24 - 07/17/2026]=-
 
