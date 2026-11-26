@@ -45,10 +45,10 @@ end
 function AzerothAdminCommands.OBJDel()
     local obj = ma_Obj_guidbutton:GetText()
     if obj == "" then
-        AzerothAdmin:Print("Error: GUID cannot be empty")
+        AzerothAdmin:Print("错误：GUID 不能为空")
         return
     end
-    AzerothAdmin:ShowConfirmDialog("Delete game object with GUID "..obj.."?", function()
+    AzerothAdmin:ShowConfirmDialog("要删除 GUID 为 "..obj.." 的物体吗？", function()
         AzerothAdmin:ChatMsg(".gobject delete "..obj)
     end)
 end
@@ -103,18 +103,18 @@ local function EnsureModelsLoaded()
     if not IsAddOnLoaded("AzerothAdmin_Models") then
         local loaded, reason = LoadAddOn("AzerothAdmin_Models")
         if loaded then
-            AzerothAdmin:Print("Loaded model database")
+            AzerothAdmin:Print("模型数据库已加载")
             return true
         else
             local reasons = {
-                [0] = "Unknown error",
-                [1] = "Addon disabled",
-                [2] = "Addon missing",
-                [3] = "Addon too old/new",
-                [4] = "Addon dependency missing",
-                [5] = "Addon insecure"
+                [0] = "未知错误",
+                [1] = "插件被禁用",
+                [2] = "找不到插件",
+                [3] = "插件版本太旧或太新",
+                [4] = "缺少依赖的插件",
+                [5] = "插件不安全"
             }
-            AzerothAdmin:Print("ERROR: Could not load Models addon - " .. (reasons[reason] or "Unknown"))
+            AzerothAdmin:Print("错误：无法加载模型插件 - " .. (reasons[reason] or "未知"))
             return false
         end
     end
@@ -142,7 +142,7 @@ end
 function AzerothAdminCommands.UnloadModels()
     if ModelA ~= nil then
         AzerothAdmin:ShowConfirmDialog(
-            "Unloading the Model database requires a UI reload. Proceed?",
+            "卸载模型数据库需要重载界面。继续吗？",
             function()
                 ModelA = nil
                 collectgarbage("collect")
@@ -150,7 +150,7 @@ function AzerothAdminCommands.UnloadModels()
             end
         )
     else
-        AzerothAdmin:Print("Model database is not currently loaded")
+        AzerothAdmin:Print("模型数据库当前未加载")
     end
 end
 
@@ -162,7 +162,7 @@ end
 
 function AzerothAdminCommands.ShowGobModel()
     if ModelA == nil then
-        AzerothAdmin:Print("Model database not loaded. Click Load first.")
+        AzerothAdmin:Print("模型数据库未加载，请先点“加载”。")
         return
     end
 
@@ -180,7 +180,7 @@ function AzerothAdminCommands.ShowGobModel()
     tVar=""
     tVar = ModelA[fu]
     if not tVar then
-        ma_gobinfoinfo:SetText("No data for this model")
+        ma_gobinfoinfo:SetText("这个模型没有数据")
     else
         ma_gobjectmodel:SetModel(tVar)
     end

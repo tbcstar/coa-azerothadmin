@@ -1,5 +1,14 @@
 # AzerothAdmin Changelog
 
+## -=[ CoA build - 11/26/2026 ]=-
+
+- IMPROVE Simplified Chinese only: the ten other locale files are gone, `Locales/zhCN` is the single locale and is registered as
+  AceLocale's default table (`isDefault, silent`) so a client that reports `enUS` still gets Chinese
+- IMPROVE Language dropdown lists 简体中文 only; the tooltip says so instead of "Language Locale future update planned"
+- ADD 72 zhCN strings the file was missing (ban/quest/sort/ticket/cheat tooltips and the restart prompt), so no key falls back to its name
+- IMPROVE Hardcoded English in the UI is translated: dialog and print messages, mail/send tabs, slider labels, minimap and minimenu
+  tooltips, window lock/reset and the colour presets (preset names, "My colors" → "我的配色")
+
 ## -=[ Version 24 - 07/17/2026]=-
 
 - ADD Misc tab "Enable Minimenu/Toolbar Free Move" toggle under Enable Minimenu/Toolbar — when enabled, Ctrl+drag places the minimenu anywhere on screen instead of snapping to the left/right edge (issue #88)

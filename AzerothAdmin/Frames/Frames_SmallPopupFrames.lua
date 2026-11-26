@@ -95,7 +95,7 @@ function AzerothAdmin:CreateSmallPopupFrames()
     name = "ma_tpinfo_text",
     group = "popup2",
     parent = ma_popup2cframe,
-    text = "You should not see this text!",
+    text = "你不应该看到这段文字！",
     setpoint = {
       pos = "TOPLEFT",
       offX = 10,

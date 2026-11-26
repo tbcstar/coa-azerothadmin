@@ -114,7 +114,7 @@ function AzerothAdminCommands.SubzoneScrollUpdate()
           if AzerothAdmin.db.profile.instantTeleport then
             AzerothAdmin:ChatMsg(teleobj.command)
           else
-            AzerothAdmin:ShowConfirmDialog("Teleport to " .. teleobj.name .. "?", function()
+            AzerothAdmin:ShowConfirmDialog("要传送到 " .. teleobj.name .. " 吗？", function()
               AzerothAdmin:ChatMsg(teleobj.command)
             end)
           end

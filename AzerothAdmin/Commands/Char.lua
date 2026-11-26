@@ -582,20 +582,20 @@ end
 function AzerothAdminCommands.JailA()
     local cname = ma_charactertarget:GetText()
     AzerothAdmin:ChatMsg(".tele name "..cname.." ma_AllianceJail")
-    AzerothAdmin:ChatMsg(".notify "..cname.." has been found guilty and jailed.")
+    AzerothAdmin:ChatMsg(".notify "..cname.." 已被判定有罪并关押。")
 end
 
 function AzerothAdminCommands.JailH()
     local cname = ma_charactertarget:GetText()
     --self:ChatMsg("Selected "..cname)
     AzerothAdmin:ChatMsg(".tele name "..cname.." ma_HordeJail")
-    AzerothAdmin:ChatMsg(".notify "..cname.." has been found guilty and jailed.")
+    AzerothAdmin:ChatMsg(".notify "..cname.." 已被判定有罪并关押。")
 end
 
 function AzerothAdminCommands.UnJail()
     local cname = ma_charactertarget:GetText()
     AzerothAdmin:ChatMsg(".recall "..cname)
-    AzerothAdmin:ChatMsg(".notify "..cname.." has been pardoned and released from jail.")
+    AzerothAdmin:ChatMsg(".notify "..cname.." 已获赦免，已从监狱释放。")
 end
 
 function AzerothAdminCommands.UnMuteButton()

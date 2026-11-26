@@ -182,13 +182,13 @@ AzerothAdmin.consoleOpts = {
     },
     minimenu = {
       name = "minimenu",
-      desc = "Toggle the toolbar/minimenu",
+      desc = "打开/关闭工具栏与迷你菜单",
       type = 'execute',
       func = function() AzerothAdmin:ToggleMinimenu() end
     },
     minimap = {
       name = "minimap",
-      desc = "Toggle the minimap button visibility",
+      desc = "显示/隐藏小地图按钮",
       type = 'execute',
       func = function() AzerothAdmin:ToggleMinimapButton() end
     }
@@ -408,16 +408,16 @@ function AzerothAdmin:ToggleTransparency()
       frame:SetAlpha(self.db.profile.style.transparency.frames)
     end
   end)
-  self:Print("Transparency toggled")
+  self:Print("已切换透明度")
 end
 
 function AzerothAdmin:ToggleTooltips()
   -- Toggle tooltip display
   self.db.profile.style.showtooltips = not self.db.profile.style.showtooltips
   if self.db.profile.style.showtooltips then
-    self:Print("Tooltips enabled")
+    self:Print("提示已开启")
   else
-    self:Print("Tooltips disabled")
+    self:Print("提示已关闭")
   end
 end
 
@@ -426,10 +426,10 @@ function AzerothAdmin:ToggleMinimenu()
   self.db.profile.style.showminimenu = not self.db.profile.style.showminimenu
   if self.db.profile.style.showminimenu then
     FrameLib:HandleGroup("minimenu", function(frame) frame:Show() end)
-    self:Print("Minimenu shown")
+    self:Print("迷你菜单已显示")
   else
     FrameLib:HandleGroup("minimenu", function(frame) frame:Hide() end)
-    self:Print("Minimenu hidden")
+    self:Print("迷你菜单已隐藏")
   end
 end
 
@@ -499,7 +499,7 @@ function AzerothAdmin:ToggleContentGroup(group)
       local status, err = pcall(frame.Show, frame)
       if not status then
         local name = frame.GetName and frame:GetName() or "<unnamed>"
-        AzerothAdmin:Print("Error showing frame "..name..": "..tostring(err))
+        AzerothAdmin:Print("显示窗口出错 "..name.."："..tostring(err))
       end
     end
   end)
@@ -1424,20 +1424,16 @@ end
   --AzerothAdmin Commands functions--
 --================================--
 function AzerothAdmin:SetLanguage()
-  -- In Ace3, locale is automatically determined by client language
-  -- We can store the preference but can't dynamically change it
-  if not self.db.profile.language then
-    -- Get the current client locale
-    local clientLocale = GetLocale()
-    self.db.profile.language = clientLocale
-  end
-  -- Note: Locale and Strings are already set to the correct language
-  -- via LibStub("AceLocale-3.0"):GetLocale() at addon load time
+  -- CoA: this build ships Simplified Chinese only and zhCN is registered as the
+  -- default AceLocale table, so it is the language no matter what GetLocale()
+  -- answers (the Ascension client says enUS while showing Chinese).
+  self.db.profile.language = "zhCN"
 end
 
-function AzerothAdmin:ChangeLanguage(locale)
+function AzerothAdmin:ChangeLanguage(_locale)
   self.db.profile.localesearchstring = ma_checklocalsearchstringsbutton:GetChecked()
-  self.db.profile.language = locale
+  -- CoA: zhCN is the only locale shipped, so the dropdown only drives the reload
+  self.db.profile.language = "zhCN"
   ReloadUI()
 end
 
@@ -1640,7 +1636,7 @@ function AzerothAdmin:SelectQuest(questData)
   PopupScrollUpdate()
 
   -- Update status text to show selected quest
-  ma_lookupresulttext:SetText("Selected: "..questData.qsName)
+  ma_lookupresulttext:SetText("已选："..questData.qsName)
 end
 
 function AzerothAdmin:Creature(value, state)
@@ -1912,7 +1908,7 @@ function AzerothAdmin:MailItemSlotReceiveDrag(slotNum)
       -- Check if adding this item would exceed 12 total items
       local currentTotal = self:GetTotalMailItems()
       if currentTotal - (self.mailItemSlots[slotNum] and self.mailItemSlots[slotNum].count or 0) + count > 12 then
-        self:Print("Cannot add item: Maximum 12 total items allowed!")
+        self:Print("无法添加物品：最多只能放 12 件！")
         ClearCursor()
         return
       end
@@ -2007,15 +2003,15 @@ function AzerothAdmin:UpdateMailItemsSendButton()
   local total = self:GetTotalMailItems()
   if total > 12 then
     ma_searchbutton:Disable()
-    ma_lookupresulttext:SetText("Too many items! ("..total.."/12) - Right-click to remove")
+    ma_lookupresulttext:SetText("物品太多了！("..total.."/12) - 右键可移除")
   elseif total == 0 then
     ma_searchbutton:Disable()
-    ma_lookupresulttext:SetText("Drop items into slots (0/12)")
+    ma_lookupresulttext:SetText("把物品拖进格子（0/12）")
   else
     if not ma_searchbutton.cooldownActive then
       ma_searchbutton:Enable()
     end
-    ma_lookupresulttext:SetText("Items ready to send ("..total.."/12)")
+    ma_lookupresulttext:SetText("待发送的物品（"..total.."/12）")
   end
 end
 
@@ -2039,7 +2035,7 @@ function AzerothAdmin:SendMailWithItems(recipient, subject, body)
   end
 
   if #itemEntries == 0 then
-    self:Print("No items selected to send!")
+    self:Print("还没有选择要发送的物品！")
     return
   end
 
@@ -2067,7 +2063,7 @@ function AzerothAdmin:SendMailWithMoney(recipient, subject, gold, silver, copper
   local totalCopper = (gold * 10000) + (silver * 100) + copper
 
   if totalCopper <= 0 then
-    self:Print("No money amount specified!")
+    self:Print("还没有填写金额！")
     return
   end
 
@@ -2586,19 +2582,9 @@ function AzerothAdmin:InitDropDowns()
   local function LangDropDownInitialize()
     local level = 1
     local info = UIDropDownMenu_CreateInfo()
+    -- CoA: this build ships Simplified Chinese only
     local buttons = {
-      {"Deutsch","deDE"},
-      {"English","enUS"},
-      {"Español","esES"},
-      {"Español (México)","esMX"},
-      {"Français","frFR"},
-      {"Italiano","itIT"},
-      {"Português (Brasil)","ptBR"},
-      {"Português","ptPT"},
-      {"Russian","ruRU"},               -- instead of "Русский"
-      {"Korean","koKR"},                -- instead of "한국어"
-      {"Chinese (Simplified)","zhCN"},  -- instead of "简体中文"
-      {"Chinese (Traditional)","zhTW"}  -- instead of "繁體中文"
+      {"简体中文", "zhCN"}
     }
     for k,v in pairs(buttons) do
       info.text = v[1]
@@ -2614,13 +2600,13 @@ function AzerothAdmin:InitDropDowns()
   UIDropDownMenu_Initialize(ma_languagedropdown, LangDropDownInitialize)
   UIDropDownMenu_SetWidth(ma_languagedropdown, 70)
   UIDropDownMenu_SetButtonWidth(ma_languagedropdown, 20)
-  UIDropDownMenu_SetSelectedValue(ma_languagedropdown, GetLocale())
+  UIDropDownMenu_SetSelectedValue(ma_languagedropdown, "zhCN")
 
   -- Add tooltip to language dropdown
   if self.db.profile.style.showtooltips then
     ma_languagedropdown:SetScript("OnEnter", function(self)
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-      GameTooltip:SetText("Language Locale future update planned")
+      GameTooltip:SetText(Locale["tt_LanguageOnly"], 1, 1, 1)
       GameTooltip:Show()
     end)
     ma_languagedropdown:SetScript("OnLeave", function(self)
@@ -3645,10 +3631,10 @@ local function CreateMinimapButton()
         end,
         OnTooltipShow = function(tooltip)
             tooltip:SetText("AzerothAdmin", 1, 1, 1)
-            tooltip:AddLine("Left-click to toggle the main window", nil, nil, nil, true)
-            tooltip:AddLine("Right-click to toggle the mini menu", nil, nil, nil, true)
-            tooltip:AddLine("Shift-click to reload UI", nil, nil, nil, true)
-            tooltip:AddLine("Drag to move the button", nil, nil, nil, true)
+            tooltip:AddLine("左键：打开/关闭主窗口", nil, nil, nil, true)
+            tooltip:AddLine("右键：打开/关闭迷你菜单", nil, nil, nil, true)
+            tooltip:AddLine("Shift+左键：重载界面", nil, nil, nil, true)
+            tooltip:AddLine("拖动：移动按钮", nil, nil, nil, true)
         end,
     })
 
@@ -3693,9 +3679,9 @@ else
     minimapButton:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:SetText("AzerothAdmin", 1, 1, 1)
-        GameTooltip:AddLine("Left-click to toggle the main window", nil, nil, nil, true)
-        GameTooltip:AddLine("Right-click to toggle the mini menu", nil, nil, nil, true)
-        GameTooltip:AddLine("Shift-click to reload UI", nil, nil, nil, true)
+        GameTooltip:AddLine("左键：打开/关闭主窗口", nil, nil, nil, true)
+        GameTooltip:AddLine("右键：打开/关闭迷你菜单", nil, nil, nil, true)
+        GameTooltip:AddLine("Shift+左键：重载界面", nil, nil, nil, true)
         GameTooltip:Show()
     end)
 
@@ -3719,11 +3705,11 @@ function AzerothAdmin:ToggleMinimapButton()
         if AzerothAdminDb.minimap.hide then
             icon:Show("AzerothAdmin")
             AzerothAdminDb.minimap.hide = false
-            self:Print("Minimap button shown")
+            self:Print("小地图按钮已显示")
         else
             icon:Hide("AzerothAdmin")
             AzerothAdminDb.minimap.hide = true
-            self:Print("Minimap button hidden")
+            self:Print("小地图按钮已隐藏")
         end
     else
         -- Fallback for manual minimap button
@@ -3735,17 +3721,17 @@ function AzerothAdmin:ToggleMinimapButton()
                     AzerothAdminDb.minimap = {}
                 end
                 AzerothAdminDb.minimap.hide = true
-                self:Print("Minimap button hidden")
+                self:Print("小地图按钮已隐藏")
             else
                 minimapButton:Show()
                 if not AzerothAdminDb.minimap then
                     AzerothAdminDb.minimap = {}
                 end
                 AzerothAdminDb.minimap.hide = false
-                self:Print("Minimap button shown")
+                self:Print("小地图按钮已显示")
             end
         else
-            self:Print("Minimap button not found")
+            self:Print("没有找到小地图按钮")
         end
     end
 end

@@ -21,16 +21,16 @@ local MIN_SCALE, MAX_SCALE, SCALE_STEP = 0.5, 1.5, 0.05
 
 -- Colors as AzerothAdmin stores them (its own defaults use 0-255 values, which the textures clamp).
 QoL.PRESETS = {
-  { name = "Default", backgrounds = { 0, 0, 0 }, frames = { 102, 102, 102 }, buttons = { 33, 164, 210 } },
+  { name = "默认", backgrounds = { 0, 0, 0 }, frames = { 102, 102, 102 }, buttons = { 33, 164, 210 } },
   { name = "Zygor", backgrounds = { 0.07, 0.07, 0.08 }, frames = { 0.13, 0.13, 0.14 }, buttons = { 1.0, 0.38, 0.0 } },
-  { name = "Midnight", backgrounds = { 0.02, 0.03, 0.08 }, frames = { 0.08, 0.12, 0.22 }, buttons = { 0.2, 0.45, 0.85 } },
-  { name = "Horde", backgrounds = { 0.1, 0.02, 0.02 }, frames = { 0.3, 0.06, 0.06 }, buttons = { 0.75, 0.12, 0.1 } },
-  { name = "Alliance", backgrounds = { 0.02, 0.04, 0.12 }, frames = { 0.08, 0.15, 0.35 }, buttons = { 0.85, 0.7, 0.25 } },
-  { name = "Ascension", backgrounds = { 0.06, 0.02, 0.1 }, frames = { 0.2, 0.1, 0.32 }, buttons = { 0.55, 0.3, 0.85 } },
-  { name = "Forest", backgrounds = { 0.02, 0.06, 0.03 }, frames = { 0.1, 0.22, 0.12 }, buttons = { 0.25, 0.65, 0.3 } },
-  { name = "Slate", backgrounds = { 0.25, 0.25, 0.27 }, frames = { 0.45, 0.45, 0.47 }, buttons = { 0.75, 0.75, 0.78 } },
+  { name = "午夜", backgrounds = { 0.02, 0.03, 0.08 }, frames = { 0.08, 0.12, 0.22 }, buttons = { 0.2, 0.45, 0.85 } },
+  { name = "部落", backgrounds = { 0.1, 0.02, 0.02 }, frames = { 0.3, 0.06, 0.06 }, buttons = { 0.75, 0.12, 0.1 } },
+  { name = "联盟", backgrounds = { 0.02, 0.04, 0.12 }, frames = { 0.08, 0.15, 0.35 }, buttons = { 0.85, 0.7, 0.25 } },
+  { name = "升天", backgrounds = { 0.06, 0.02, 0.1 }, frames = { 0.2, 0.1, 0.32 }, buttons = { 0.55, 0.3, 0.85 } },
+  { name = "森林", backgrounds = { 0.02, 0.06, 0.03 }, frames = { 0.1, 0.22, 0.12 }, buttons = { 0.25, 0.65, 0.3 } },
+  { name = "石板", backgrounds = { 0.25, 0.25, 0.27 }, frames = { 0.45, 0.45, 0.47 }, buttons = { 0.75, 0.75, 0.78 } },
 }
-local CUSTOM = "My colors"
+local CUSTOM = "我的配色"
 -- color keys in the db, and the Misc page swatch that shows each one
 local SWATCHES = { backgrounds = "ma_bgcolorshowbutton_texture", frames = "ma_frmcolorshowbutton_texture",
                    buttons = "ma_btncolorshowbutton_texture" }
@@ -117,7 +117,7 @@ function QoL:ResetPositions()
   for _, frame in ipairs(self.windows or {}) do
     self:ApplyPosition(frame)
   end
-  Print("window position reset.")
+  Print("窗口位置已重置。")
 end
 
 ---------------------------------------------------------------------------
@@ -161,13 +161,13 @@ function QoL:ApplyPreset(name)
       if _G[swatch] then _G[swatch]:SetTexture(c.r, c.g, c.b) end
     end
   end
-  Print(("preset '%s' selected. Click Update Changes to apply it."):format(name))
+  Print(("已选择预设“%s”，点“更新更改”即可应用。"):format(name))
   return true
 end
 
 function QoL:SaveCustom()
   Style().color.coaCustom = self:CurrentColors()
-  Print("your current colors are saved as 'My colors'.")
+  Print("当前配色已保存为“我的配色”。")
 end
 
 ---------------------------------------------------------------------------
@@ -187,7 +187,7 @@ function QoL:CreateMiscControls()
     parent = ma_midframe,
     size = { width = 22, height = 22 },
     setpoint = { pos = "TOPLEFT", offX = 160, offY = -144 },
-    text = "Lock window positions",
+    text = "锁定窗口位置",
     inherits = "OptionsCheckButtonTemplate"
   })
   ma_coalockwindowbutton:SetChecked(self:IsLocked())
@@ -202,7 +202,7 @@ function QoL:CreateMiscControls()
     texture = { name = "ma_coaresetpositionbutton_texture", color = { btnColor.r, btnColor.g, btnColor.b, btnAlpha } },
     size = { width = 110, height = 20 },
     setpoint = { pos = "TOPLEFT", offX = 166, offY = -170 },
-    text = "Reset position"
+    text = "重置位置"
   })
   ma_coaresetpositionbutton:SetScript("OnClick", function() QoL:ResetPositions() end)
 
@@ -221,7 +221,7 @@ function QoL:CreateMiscControls()
   ma_coascaleslider:SetValue(self:ClampScale(style.coaScale or 1))
   _G["ma_coascaleslider" .. "Low"]:SetText(("%d%%"):format(MIN_SCALE * 100))
   _G["ma_coascaleslider" .. "High"]:SetText(("%d%%"):format(MAX_SCALE * 100))
-  local function ScaleLabel(v) _G["ma_coascaleslider" .. "Text"]:SetText(("Window Scale: %d%%"):format(v * 100 + 0.5)) end
+  local function ScaleLabel(v) _G["ma_coascaleslider" .. "Text"]:SetText(("窗口缩放：%d%%"):format(v * 100 + 0.5)) end
   ScaleLabel(self:ClampScale(style.coaScale or 1))
   -- The slider sits inside the window it scales: scaling while the thumb is dragged moves the slider under the
   -- cursor, which changes the value again and runs it to 50% or 150%. So while dragging only the label follows;
@@ -242,7 +242,7 @@ function QoL:CreateMiscControls()
     name = "ma_coapresetlabel",
     group = "misc",
     parent = ma_midframe,
-    text = "Color presets",
+    text = "配色预设",
     setpoint = { pos = "TOPRIGHT", offX = -165, offY = -46 }
   })
   FrameLib:BuildFrame({
@@ -272,7 +272,7 @@ function QoL:CreateMiscControls()
   UIDropDownMenu_Initialize(ma_coapresetdropdown, Initialize)
   UIDropDownMenu_SetWidth(ma_coapresetdropdown, 100)
   UIDropDownMenu_SetButtonWidth(ma_coapresetdropdown, 20)
-  UIDropDownMenu_SetText(ma_coapresetdropdown, "Choose...")
+  UIDropDownMenu_SetText(ma_coapresetdropdown, "选择…")
 
   FrameLib:BuildButton({
     name = "ma_coasavecolorsbutton",
@@ -281,7 +281,7 @@ function QoL:CreateMiscControls()
     texture = { name = "ma_coasavecolorsbutton_texture", color = { btnColor.r, btnColor.g, btnColor.b, btnAlpha } },
     size = { width = 110, height = 20 },
     setpoint = { pos = "TOPRIGHT", offX = -10, offY = -61 },
-    text = "Save my colors"
+    text = "保存我的配色"
   })
   ma_coasavecolorsbutton:SetScript("OnClick", function() QoL:SaveCustom() end)
 
@@ -290,7 +290,7 @@ function QoL:CreateMiscControls()
     group = "misc",
     parent = ma_midframe,
     object = "GameFontHighlightSmall",
-    text = "Pick a preset, then click Update Changes.",
+    text = "先选一个预设，再点“更新更改”。",
     setpoint = { pos = "TOPRIGHT", offX = -12, offY = -90 }
   })
 end

@@ -287,7 +287,7 @@ function AzerothAdmin:CreateMiscSection()
   ma_frmtrslider:SetValue(transparency.frm)
   getglobal(ma_frmtrslider:GetName().."Low"):SetText("0%")
   getglobal(ma_frmtrslider:GetName().."High"):SetText("100%")
-  getglobal(ma_frmtrslider:GetName().."Text"):SetText("Frame Transparency")
+  getglobal(ma_frmtrslider:GetName().."Text"):SetText("窗口透明度")
 
   FrameLib:BuildFrame({
     type = "Slider",
@@ -319,7 +319,7 @@ function AzerothAdmin:CreateMiscSection()
   ma_btntrslider:SetValue(transparency.btn)
   getglobal(ma_btntrslider:GetName().."Low"):SetText("0%")
   getglobal(ma_btntrslider:GetName().."High"):SetText("100%")
-  getglobal(ma_btntrslider:GetName().."Text"):SetText("Button Transparency")
+  getglobal(ma_btntrslider:GetName().."Text"):SetText("按钮透明度")
 
   FrameLib:BuildButton({
     name = "ma_bgcolorshowbutton",

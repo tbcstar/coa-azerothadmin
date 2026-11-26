@@ -20,7 +20,8 @@ There is no traditional build system. This is a pure Lua addon loaded directly b
 ### Load Order (defined in AzerothAdmin.toc)
 
 1. **Libraries** — Ace3 framework + FrameLib, Graph
-2. **Locales** — 12 languages (enUS is the default/fallback)
+2. **Locales** — Simplified Chinese only (`Locales/zhCN`): `zhCN` is registered as AceLocale's default table,
+   because the CoA client reports `GetLocale() == "enUS"` while showing Chinese
 3. **Commands** — Server command functions (Main, Tele, Char, Ticket, Misc, Server, NPC, GO)
 4. **Data** — DBC constants, teleport locations
 5. **Core** — Init.lua (button registration), AzerothAdmin.lua (main addon class), DropDownStyle
@@ -145,14 +146,16 @@ Some buttons (Kill, Kick, Revive, Save) are dynamically enabled/disabled in `Cor
 
 Four steps:
 
-1. Add localized tooltip and button text in `Locales/<locale>/<locale>.lua`
+1. Add tooltip and button text in `Locales/zhCN/zhCN.lua`
 2. Write the command function in `Commands/<section>.lua`
 3. Register the button, function, text, and tooltip in `Core/Init.lua`
 4. Draw the button in `Frames/Frames_Section<section>.lua`
 
 ## Conventions
 
-- **Locale strings** use two files per language: `<locale>.lua` (UI text) and `strings_<locale>.lua` (command strings). enUS is always the default fallback.
+- **Locale strings** use two files: `Locales/zhCN/zhCN.lua` (UI text) and `Locales/zhCN/strings_zhCN.lua` (patterns for the strings the server
+  sends back — they are matched, never displayed, so do not translate them). `zhCN` is registered with `isDefault = true, silent = true`,
+  which is what makes it the table a client reporting `enUS` still gets; keep that when editing the `NewLocale` call.
 - **Backslash paths** in the `.toc` file — WoW requires backslash separators in `.toc` load lists.
 - **Interface version** is `30300` (WoW 3.3.5). Do not change this.
 - Commands are sent to the server by writing to the chat frame (e.g., `SendChatMessage(".gm on")`).

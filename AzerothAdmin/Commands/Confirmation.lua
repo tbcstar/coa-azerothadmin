@@ -49,7 +49,7 @@ end
 function AzerothAdminCommands.TeleDelButton_Confirmed()
   local cname = ma_parameter:GetText()
   if cname == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".tele del "..cname)
@@ -64,7 +64,7 @@ end
 function AzerothAdminCommands.AcctCreate_Confirmed()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".account create "..param)

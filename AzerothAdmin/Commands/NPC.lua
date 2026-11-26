@@ -83,7 +83,7 @@ function AzerothAdminCommands.NPCDistance()
     local NPC_target = UnitName("target")
     AzerothAdmin:ChatMsg(".distance")
   else
-    print("Target NPC to use distance command")
+    print("先选中一个 NPC 再用距离命令")
   end
 end
 
@@ -201,7 +201,7 @@ function AzerothAdminCommands.DisplayUP()
     ma_npcdisplayid:SetText(currentid)
     AzerothAdmin:ChatMsg(".npc set model "..currentid)
   else
-    print("Target NPC and use 'Get GUID' first")
+    print("请先选中 NPC 并点“获取 GUID”")
   end
 end
 
@@ -216,7 +216,7 @@ function AzerothAdminCommands.DisplayDown()
     ma_npcdisplayid:SetText(currentid)
     AzerothAdmin:ChatMsg(".npc set model "..currentid)
   else
-    print("Target NPC and use 'Get GUID' first")
+    print("请先选中 NPC 并点“获取 GUID”")
   end
 end
 
@@ -230,7 +230,7 @@ function AzerothAdminCommands.ID_UP()
     currentid = currentid + 1
     ma_NPC_idbutton:SetText(currentid)
   else
-    print("Target NPC and use 'Get GUID' first")
+    print("请先选中 NPC 并点“获取 GUID”")
   end
 end
 
@@ -244,7 +244,7 @@ function AzerothAdminCommands.ID_DOWN()
     currentid = currentid - 1
     ma_NPC_idbutton:SetText(currentid)
   else
-    print("Target NPC and use 'Get GUID' first")
+    print("请先选中 NPC 并点“获取 GUID”")
   end
 end
 

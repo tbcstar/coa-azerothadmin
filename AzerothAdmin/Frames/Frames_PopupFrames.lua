@@ -342,7 +342,7 @@ function AzerothAdmin:CreatePopupFrames()
     name = "ma_var1text",  -- Left text label
     group = "popup",
     parent = ma_popuptopframe,
-    text = "You should not see this text!",
+    text = "你不应该看到这段文字！",
     setpoint = {
       pos = "BOTTOMRIGHT",
       relTo = "ma_var1editbox",
@@ -357,7 +357,7 @@ function AzerothAdmin:CreatePopupFrames()
     name = "ma_var2text", -- Right text label
     group = "popup",
     parent = ma_popuptopframe,
-    text = "You should not see this text!",
+    text = "你不应该看到这段文字！",
     setpoint = {
       pos = "BOTTOMRIGHT",
       offX = -160,
@@ -1204,9 +1204,9 @@ function AzerothAdmin:SetupMailPopup(param)
   ma_queststatusbutton:Hide()
 
   -- Setup tab buttons
-  ma_ptabbutton_1:SetText("Send Mail")
-  ma_ptabbutton_2:SetText("Send Items")
-  ma_ptabbutton_3:SetText("Send Money")
+  ma_ptabbutton_1:SetText("发送邮件")
+  ma_ptabbutton_2:SetText("发送物品")
+  ma_ptabbutton_3:SetText("发送金币")
   ma_ptabbutton_2:Show()
   ma_ptabbutton_3:Show()
 
@@ -1367,7 +1367,7 @@ function AzerothAdmin:SwitchMailTab(tabNum, param)
         ma_searchbutton.cooldownActive = true
         ma_searchbutton:Disable()
         ma_searchbutton.countdown = 5
-        ma_searchbutton:SetText("Sent! (5s)")
+        ma_searchbutton:SetText("已发送！(5s)")
 
         -- Create OnUpdate frame for countdown
         if not ma_searchbutton.cooldownFrame then
@@ -1381,7 +1381,7 @@ function AzerothAdmin:SwitchMailTab(tabNum, param)
             self.elapsed = 0
             ma_searchbutton.countdown = ma_searchbutton.countdown - 1
             if ma_searchbutton.countdown > 0 then
-              ma_searchbutton:SetText("Sent! ("..ma_searchbutton.countdown.."s)")
+              ma_searchbutton:SetText("已发送！("..ma_searchbutton.countdown.."s)")
             else
               ma_searchbutton:SetText(Locale["ma_Send"])
               ma_searchbutton:Enable()
@@ -1434,7 +1434,7 @@ function AzerothAdmin:SwitchMailTab(tabNum, param)
         ma_searchbutton.cooldownActive = true
         ma_searchbutton:Disable()
         ma_searchbutton.countdown = 5
-        ma_searchbutton:SetText("Sent! (5s)")
+        ma_searchbutton:SetText("已发送！(5s)")
 
         -- Create OnUpdate frame for countdown
         if not ma_searchbutton.cooldownFrame then
@@ -1448,7 +1448,7 @@ function AzerothAdmin:SwitchMailTab(tabNum, param)
             self.elapsed = 0
             ma_searchbutton.countdown = ma_searchbutton.countdown - 1
             if ma_searchbutton.countdown > 0 then
-              ma_searchbutton:SetText("Sent! ("..ma_searchbutton.countdown.."s)")
+              ma_searchbutton:SetText("已发送！("..ma_searchbutton.countdown.."s)")
             else
               ma_searchbutton:SetText(Locale["ma_Send"])
               ma_searchbutton:Enable()
@@ -1488,10 +1488,10 @@ function AzerothAdmin:SwitchMailTab(tabNum, param)
         if not ma_searchbutton.cooldownActive then
           ma_searchbutton:Enable()
         end
-        ma_lookupresulttext:SetText("Ready to send money")
+        ma_lookupresulttext:SetText("可以发送金币了")
       else
         ma_searchbutton:Disable()
-        ma_lookupresulttext:SetText("Enter money amount to send")
+        ma_lookupresulttext:SetText("输入要发送的金额")
       end
     end
 
@@ -1572,7 +1572,7 @@ function AzerothAdmin:SwitchMailTab(tabNum, param)
         ma_searchbutton.cooldownActive = true
         ma_searchbutton:Disable()
         ma_searchbutton.countdown = 5
-        ma_searchbutton:SetText("Sent! (5s)")
+        ma_searchbutton:SetText("已发送！(5s)")
 
         -- Create OnUpdate frame for countdown
         if not ma_searchbutton.cooldownFrame then
@@ -1586,7 +1586,7 @@ function AzerothAdmin:SwitchMailTab(tabNum, param)
             self.elapsed = 0
             ma_searchbutton.countdown = ma_searchbutton.countdown - 1
             if ma_searchbutton.countdown > 0 then
-              ma_searchbutton:SetText("Sent! ("..ma_searchbutton.countdown.."s)")
+              ma_searchbutton:SetText("已发送！("..ma_searchbutton.countdown.."s)")
             else
               ma_searchbutton:SetText(Locale["ma_Send"])
               ma_searchbutton:Enable()

@@ -183,7 +183,7 @@ end
 
 function AzerothAdminCommands.ToggleAccountlock(value)
   local state = (value == "on") and "lock" or "unlock"
-  local confirmMsg = string.format(Locale["msg_account_lock_confirm"] or "Are you sure you want to %s this account?", state)
+  local confirmMsg = string.format(Locale["msg_account_lock_confirm"] or "你确定要 %s 这个账号吗？", state)
   AzerothAdmin:ShowConfirmDialog(confirmMsg, function()
     AzerothAdminCommands.ToggleAccountlock_Confirmed(value)
   end)
@@ -204,7 +204,7 @@ end
 function AzerothAdminCommands.PetLearn()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".pet learn "..param)
@@ -213,7 +213,7 @@ end
 function AzerothAdminCommands.PetUnLearn()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".pet unlearn "..param)
@@ -222,7 +222,7 @@ end
 function AzerothAdminCommands.PetTP()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".pet tp "..param)
@@ -300,10 +300,10 @@ end
 function AzerothAdminCommands.AcctCreate()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
-  local confirmMsg = string.format(Locale["msg_acct_create_confirm"] or "Are you sure you want to create account '%s'?", param)
+  local confirmMsg = string.format(Locale["msg_acct_create_confirm"] or "你确定要创建账号 '%s' 吗？", param)
   AzerothAdmin:ShowConfirmDialog(confirmMsg, function()
     AzerothAdminCommands.AcctCreate_Confirmed()
   end)
@@ -312,7 +312,7 @@ end
 function AzerothAdminCommands.AcctAddon()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".account set addon "..param)
@@ -321,7 +321,7 @@ end
 function AzerothAdminCommands.AcctGMLvl()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".account set gmlevel "..param)
@@ -330,7 +330,7 @@ end
 function AzerothAdminCommands.AcctPasswd()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".account set password "..param)
@@ -339,7 +339,7 @@ end
 function AzerothAdminCommands.AcctChange()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".character changeaccount "..param)
@@ -348,7 +348,7 @@ end
 function AzerothAdminCommands.GMNotify()
   local param = ma_parameter:GetText()
   if param == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".gmnotify "..param)
@@ -357,7 +357,7 @@ end
 function AzerothAdminCommands.TeleAddButton()
   local cname = ma_parameter:GetText()
   if cname == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
   AzerothAdmin:ChatMsg(".tele add "..cname)
@@ -367,10 +367,10 @@ end
 function AzerothAdminCommands.TeleDelButton()
   local cname = ma_parameter:GetText()
   if cname == "" then
-    AzerothAdmin:Print("Error: Parameter cannot be empty")
+    AzerothAdmin:Print("错误：参数不能为空")
     return
   end
-  local confirmMsg = string.format(Locale["msg_tele_del_confirm"] or "Are you sure you want to delete teleport location '%s'?", cname)
+  local confirmMsg = string.format(Locale["msg_tele_del_confirm"] or "你确定要删除传送点 '%s' 吗？", cname)
   AzerothAdmin:ShowConfirmDialog(confirmMsg, function()
     AzerothAdminCommands.TeleDelButton_Confirmed()
   end)
@@ -378,13 +378,13 @@ end
 
 function AzerothAdminCommands.ResetSpeed()
     ma_speedslider:SetValue(1)
-    ma_speedsliderText:SetText("Speed: 1.0")
+    ma_speedsliderText:SetText("速度：1.0")
     AzerothAdmin:ChatMsg(".mod speed all 1")
 
 end
 
 function AzerothAdminCommands.ResetScale()
   ma_scaleslider:SetValue(1)
-  ma_scalesliderText:SetText("Scale: 1.0")
+  ma_scalesliderText:SetText("缩放：1.0")
   AzerothAdmin:ChatMsg(".mod scale 1")
 end

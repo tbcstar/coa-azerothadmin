@@ -38,15 +38,15 @@ function AzerothAdmin:CreateLookupButtons()
   end
 
   -- Set default locale strings if missing
-  Locale["ma_ItemButton"] = Locale["ma_ItemButton"] or "Item"
-  Locale["ma_ItemSetButton"] = Locale["ma_ItemSetButton"] or "Item Set"
-  Locale["ma_SpellButton"] = Locale["ma_SpellButton"] or "Spell"
-  Locale["ma_SkillButton"] = Locale["ma_SkillButton"] or "Skill"
-  Locale["ma_QuestButton"] = Locale["ma_QuestButton"] or "Quest"
-  Locale["ma_ObjectButton"] = Locale["ma_ObjectButton"] or "Object"
-  Locale["ma_CreatureButton"] = Locale["ma_CreatureButton"] or "Creature"
-  Locale["ma_TeleSearchButton"] = Locale["ma_TeleSearchButton"] or "Teleport"
-  Locale["ma_Mail"] = Locale["ma_Mail"] or "Mail"
+  Locale["ma_ItemButton"] = Locale["ma_ItemButton"] or "物品搜索"
+  Locale["ma_ItemSetButton"] = Locale["ma_ItemSetButton"] or "套装搜索"
+  Locale["ma_SpellButton"] = Locale["ma_SpellButton"] or "法术搜索"
+  Locale["ma_SkillButton"] = Locale["ma_SkillButton"] or "技能搜索"
+  Locale["ma_QuestButton"] = Locale["ma_QuestButton"] or "任务搜索"
+  Locale["ma_ObjectButton"] = Locale["ma_ObjectButton"] or "物体搜索"
+  Locale["ma_CreatureButton"] = Locale["ma_CreatureButton"] or "生物搜索"
+  Locale["ma_TeleSearchButton"] = Locale["ma_TeleSearchButton"] or "传送搜索"
+  Locale["ma_Mail"] = Locale["ma_Mail"] or "发送邮件"
 
   --[[Lookup Buttons]]
   FrameLib:BuildButton({

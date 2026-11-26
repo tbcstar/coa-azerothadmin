@@ -18,7 +18,7 @@
 --
 -------------------------------------------------------------------------------------------------------------
 
-local L = LibStub("AceLocale-3.0"):NewLocale("AzerothAdmin-Strings", "zhCN")
+local L = LibStub("AceLocale-3.0"):NewLocale("AzerothAdmin-Strings", "zhCN", true, true)
 if L then
   local translations = {
     ["ma_GmatchRevision"] = "AzerothCore rev. (%S*)",
