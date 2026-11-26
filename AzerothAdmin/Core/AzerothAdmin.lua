@@ -50,6 +50,33 @@ local function MatchAll(text, key)
     return matches
 end
 
+-- 服务端 secsToTimeString() 不认语言，运行时间永远是 "1 day(s) 2 hour(s) 46 minute(s)"
+-- 这样的英文单位。这里只在显示层换成中文，面板上其它数值走的是字符串拼接，不受影响。
+local UPTIME_UNITS = {
+    day = "天", days = "天",
+    hour = "小时", hours = "小时",
+    minute = "分钟", minutes = "分钟",
+    second = "秒", seconds = "秒",
+}
+local function LocalizedUptime(text)
+    if type(text) ~= "string" then
+        return text
+    end
+    local out = text:gsub("(%d+)%s*([%a]+)%(s%)", function(count, unit)
+        local zh = UPTIME_UNITS[unit:lower()]
+        if zh then
+            return count .. zh
+        end
+    end)
+    out = out:gsub("(%d+)%s*([%a]+)", function(count, unit)
+        local zh = UPTIME_UNITS[unit:lower()]
+        if zh then
+            return count .. zh
+        end
+    end)
+    return out
+end
+
 -- FrameLib and other legacy libs (TODO: Port or Replace)
 FrameLib     = LibStub("FrameLib-1.0")
 Graph        = LibStub("Graph-1.0")
@@ -1229,7 +1256,7 @@ function AzerothAdmin:AddMessage(frame, text, r, g, b, id)
         output = AzerothAdmin.db.profile.style.showchat
     end
     for _, matched in ipairs(MatchAll(text, "ma_GmatchUptime")) do
-      local uptime = matched[1]
+      local uptime = LocalizedUptime(matched[1])
       ma_infouptimetext:SetText(Locale["info_uptime"]..uptime)
         catchedSth = true
 --        output = AzerothAdmin.db.profile.style.showchat

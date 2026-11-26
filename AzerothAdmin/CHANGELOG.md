@@ -2,6 +2,8 @@
 
 ## -=[ CoA build - 11/26/2026 ]=-
 
+- IMPROVE The server panel's uptime is Chinese: the server's `secsToTimeString()` always sends `1 day(s) 2 hour(s) 46 minute(s)`,
+  so `LocalizedUptime()` rewrites the units to 天/小时/分钟/秒 at display time, leaving the rest of the line untouched
 - FIX The server page's latency meter and update-diff graph froze after the first dropdown menu of a session: this client sets
   `UIDROPDOWNMENU_OPEN_MENU` in `ToggleDropDownMenu` and never clears it (`CloseDropDownMenus` only hides `DropDownList1/2`), so the
   "don't update while a menu is open" guard read true forever. Both OnUpdates now call `ServerPageDropdownOpen()`, which looks at the
