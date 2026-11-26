@@ -20,6 +20,20 @@
 -- This script must be listed in the .toc after "Frames_SectionMisc.lua"
 -- Also some variables are globally taken from AzerothAdmin.lua
 
+-- CoA fix: this client sets UIDROPDOWNMENU_OPEN_MENU when a menu opens and never clears
+-- it again (SharedXML\UIDropDownMenu.lua sets it in ToggleDropDownMenu; CloseDropDownMenus
+-- only hides the DropDownList frames). The old guard therefore reported "a menu is open"
+-- for the rest of the session after the first menu, which froze both meters on this page.
+local function ServerPageDropdownOpen()
+  for i = 1, (UIDROPDOWNMENU_MAXLEVELS or 2) do
+    local list = _G["DropDownList"..i]
+    if list and list:IsShown() then
+      return true
+    end
+  end
+  return false
+end
+
 function AzerothAdmin:CreateServerSection()
   local transparency = {
     bg = AzerothAdmin.db.profile.style.transparency.backgrounds,
@@ -80,13 +94,20 @@ function AzerothAdmin:CreateServerSection()
       if f.NextUpdate>GetTime() then
         return
       end
-      -- Don't update graph if a dropdown menu is currently open
-      -- Check both UIDROPDOWNMENU_OPEN_MENU and if any dropdown list frames are visible
-      local dropdownOpen = UIDROPDOWNMENU_OPEN_MENU or (DropDownList1 and DropDownList1:IsShown())
+      local dropdownOpen = ServerPageDropdownOpen()
       if not dropdownOpen then
-          local down, up, lag = GetNetStats();
-          g:AddBar(lag)
-          ma_lagmetertext:SetText(Locale["ma_ServerLatencyLabel"].." "..lag.."ms")
+          -- home latency first, world latency when home is not reported (0 on some realms)
+          local _, _, lagHome, lagWorld = GetNetStats()
+          local lag = lagHome
+          if not lag or lag <= 0 then
+            lag = lagWorld
+          end
+          if lag and lag > 0 then
+            g:AddBar(lag)
+            ma_lagmetertext:SetText(Locale["ma_ServerLatencyLabel"].." "..lag.."ms")
+          else
+            ma_lagmetertext:SetText(Locale["ma_ServerLatencyLabel"].." …")
+          end
       end
       f.NextUpdate=f.NextUpdate + 1
     end)
@@ -481,9 +502,7 @@ function AzerothAdmin:CreateServerSection()
       q = q + 1
       local delayParam = tonumber(AzerothAdmin.db.profile.style.delayparam)
       if delayParam and q > delayParam then --10000=approx 1 minute, 50000=approx 5 minutes FIX #13
-          -- Don't update server info or graph if a dropdown menu is currently open
-          -- Check both UIDROPDOWNMENU_OPEN_MENU and if any dropdown list frames are visible
-          local dropdownOpen = UIDROPDOWNMENU_OPEN_MENU or (DropDownList1 and DropDownList1:IsShown())
+          local dropdownOpen = ServerPageDropdownOpen()
           if not dropdownOpen then
               AzerothAdmin:ChatMsg(".server info")
               local diffValue = ma_difftext:GetText():gsub("ms", "")

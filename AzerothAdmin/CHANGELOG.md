@@ -2,6 +2,11 @@
 
 ## -=[ CoA build - 11/26/2026 ]=-
 
+- FIX The server page's latency meter and update-diff graph froze after the first dropdown menu of a session: this client sets
+  `UIDROPDOWNMENU_OPEN_MENU` in `ToggleDropDownMenu` and never clears it (`CloseDropDownMenus` only hides `DropDownList1/2`), so the
+  "don't update while a menu is open" guard read true forever. Both OnUpdates now call `ServerPageDropdownOpen()`, which looks at the
+  list frames themselves; the meter also prefers home latency, falls back to world latency, and shows `…` instead of erroring when the
+  client reports neither
 - IMPROVE Simplified Chinese only: the ten other locale files are gone, `Locales/zhCN` is the single locale and is registered as
   AceLocale's default table (`isDefault, silent`) so a client that reports `enUS` still gets Chinese
 - IMPROVE Language dropdown lists 简体中文 only; the tooltip says so instead of "Language Locale future update planned"
